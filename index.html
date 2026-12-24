@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASTARAKA 18 | Ticketing & Check-In SMKN 01 Kepanjen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Manrope:wght@500;600;700;800&family=Pirata+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-decoration"></div>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <img class="brand-logo" src="logo kanesa.jpeg" alt="Logo SMKN 1 Kepanjen" width="64" height="64" decoding="async" />
+        <div>
+          <h1><span>ASTARAKA</span> <b>18</b></h1>
+          <p>HUT SMKN 01 Kepanjen • 21 Januari 2027</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="tab-btn active" data-target="checkin-section">
+          🎟️ Check-In Tiket
+        </button>
+        <button class="tab-btn" data-target="admin-section">
+          📊 Dashboard Admin
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HALAMAN 1: FORM CHECK-IN PEMILIK TIKET -->
+    <section id="checkin-section" class="view-section active">
+      <div class="hero-card">
+        <div class="event-pill">✨ Gerbang Masuk Resmi • 21 Januari 2027</div>
+        <h2>Validasi Kehadiran Peserta</h2>
+        <p class="subtitle">
+          Masukkan kode tiket yang telah Anda beli sebelumnya untuk konfirmasi kehadiran dan menghindari duplikasi tiket.
+        </p>
+
+        <form id="checkinForm" class="ticket-form" autocomplete="off">
+          <div class="form-group">
+            <label for="kodeTiket">Kode Tiket <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon"></span>
+              <input 
+                type="text" 
+                id="kodeTiket" 
+                placeholder="Contoh: AST18-001" 
+                required 
+                style="text-transform: uppercase;"
+              />
+            </div>
+            <small class="hint">Pastikan huruf dan angka sesuai dengan tiket fisik/digital Anda.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="namaLengkap">Nama Lengkap <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon"></span>
+              <input 
+                type="text" 
+                id="namaLengkap" 
+                placeholder="Masukkan nama lengkap Anda" 
+                required 
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Status Kehadiran Sebagai <span class="required">*</span></label>
+            <div class="role-selector">
+              <label class="role-card">
+                <input type="radio" name="kategori" value="Siswa" required checked />
+                <div class="role-content">
+                  <span class="role-emoji">🎓</span>
+                  <span class="role-title">Siswa</span>
+                </div>
+              </label>
+
+              <label class="role-card">
+                <input type="radio" name="kategori" value="Guru" />
+                <div class="role-content">
+                  <span class="role-emoji">👩‍🏫</span>
+                  <span class="role-title">Guru / Staf</span>
+                </div>
+              </label>
+
+              <label class="role-card">
+                <input type="radio" name="kategori" value="Tamu" />
+                <div class="role-content">
+                  <span class="role-emoji">🤝</span>
+                  <span class="role-title">Tamu Undangan</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-primary">
+            <span class="btn-text">Verifikasi & Masuk Acara</span>
+            <span class="loader hidden"></span>
+          </button>
+        </form>
+
+        <!-- KOTAK HASIL VALIDASI -->
+        <div id="resultBox" class="result-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2: DASHBOARD ADMIN -->
+    <section id="admin-section" class="view-section">
+      <!-- PANEL LOGIN ADMIN SEDERHANA -->
+      <div id="adminLoginBox" class="login-card">
+        <div class="lock-icon">🔒</div>
+        <h3>Akses Panitia / Admin</h3>
+        <p>Masukkan PIN Panitia untuk memantau data kehadiran tiket secara real-time.</p>
+        <form id="adminLoginForm" class="login-form">
+          <input type="password" id="adminPin" placeholder="Masukkan PIN " required />
+          <button type="submit" class="btn-primary">Buka Dashboard</button>
+        </form>
+      </div>
+
+      <!-- KONTEN DASHBOARD SETELAH LOGIN -->
+      <div id="adminDashboardContent" class="hidden">
+        <div class="dashboard-header">
+          <div>
+            <h2>Monitoring Kehadiran ASTARAKA 18</h2>
+            <p id="lastUpdated">Memuat data terbaru...</p>
+          </div>
+          <div class="dashboard-actions">
+            <button id="refreshBtn" class="btn-secondary">🔄 Refresh Data</button>
+            <button id="exportCsvBtn" class="btn-outline">📥 Unduh Laporan (.CSV)</button>
+            <button id="logoutAdminBtn" class="btn-danger-outline">Keluar</button>
+          </div>
+        </div>
+
+        <!-- KARTU STATISTIK -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total Tiket Terdaftar</span>
+            <h3 id="statTotal">0</h3>
+            <div class="progress-bar"><div id="progressBar" class="progress-fill" style="width: 0%"></div></div>
+          </div>
+          <div class="stat-card stat-hadir">
+            <span class="stat-label">Sudah Hadir (Check-In)</span>
+            <h3 id="statHadir">0</h3>
+            <span class="stat-sub" id="statPersen">0% dari total tiket</span>
+          </div>
+          <div class="stat-card stat-belum">
+            <span class="stat-label">Belum Hadir</span>
+            <h3 id="statBelum">0</h3>
+            <span class="stat-sub">Menunggu kedatangan</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Rincian Kategori Hadir</span>
+            <div class="category-mini">
+              <span>🎓 Siswa: <strong id="countSiswa">0</strong></span>
+              <span>👩‍🏫 Guru: <strong id="countGuru">0</strong></span>
+              <span>🤝 Tamu: <strong id="countTamu">0</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FILTER & PENCARIAN -->
+        <div class="table-controls">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="searchInput" placeholder="Cari kode tiket atau nama peserta..." />
+          </div>
+          <div class="filter-pills">
+            <button class="filter-btn active" data-filter="ALL">Semua</button>
+            <button class="filter-btn" data-filter="HADIR">Sudah Hadir</button>
+            <button class="filter-btn" data-filter="BELUM">Belum Hadir</button>
+          </div>
+        </div>
+
+        <!-- TABEL DATA TIKET -->
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Kode Tiket</th>
+                <th>Nama Terdaftar</th>
+                <th>Nama Saat Check-In</th>
+                <th>Kategori</th>
+                <th>Status</th>
+                <th>Waktu Masuk</th>
+              </tr>
+            </thead>
+            <tbody id="ticketTableBody">
+              <tr>
+                <td colspan="6" class="empty-state">Memuat data dari Google Sheets...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2027 Panitia ASTARAKA 18 — SMKN 01 Kepanjen. Sistem Validasi Tiket Resmi.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
