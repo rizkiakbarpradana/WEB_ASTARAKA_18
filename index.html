@@ -6,10 +6,10 @@
   <title>ASTARAKA 18 | Ticketing & Check-In SMKN 01 Kepanjen</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Manrope:wght@500;600;700;800&family=Pirata+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@1,400&family=Manrope:wght@500;600;700;800&family=Pirata+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body data-theme="light">
   <div class="bg-decoration"></div>
 
   <header class="navbar">
@@ -22,14 +22,19 @@
         </div>
       </div>
 
-      <nav class="nav-tabs">
-        <button class="tab-btn active" data-target="checkin-section">
-          🎟️ Check-In Tiket
+      <div class="nav-actions">
+        <nav class="nav-tabs">
+          <button class="tab-btn active" data-target="checkin-section">
+            🎟️ Check-In Tiket
+          </button>
+          <button class="tab-btn" data-target="admin-section">
+            📊 Dashboard Admin
+          </button>
+        </nav>
+        <button type="button" id="themeToggleBtn" class="theme-toggle" aria-label="Aktifkan mode gelap" aria-pressed="false">
+          <span aria-hidden="true">&#127769;</span>
         </button>
-        <button class="tab-btn" data-target="admin-section">
-          📊 Dashboard Admin
-        </button>
-      </nav>
+      </div>
     </div>
   </header>
 

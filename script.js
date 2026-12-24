@@ -11,6 +11,15 @@ let allTicketsData = [];
 let currentFilter = "ALL";
 let isAdminLoggedIn = false;
 
+const themeToggleBtn = document.getElementById("themeToggleBtn");
+themeToggleBtn.addEventListener("click", () => {
+  const isDark = document.body.dataset.theme !== "dark";
+  document.body.dataset.theme = isDark ? "dark" : "light";
+  themeToggleBtn.innerHTML = isDark ? '<span aria-hidden="true">&#9728;&#65039;</span>' : '<span aria-hidden="true">&#127769;</span>';
+  themeToggleBtn.setAttribute("aria-label", `Aktifkan mode ${isDark ? "terang" : "gelap"}`);
+  themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+});
+
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"\x27]/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "\x27": "&#39;",
